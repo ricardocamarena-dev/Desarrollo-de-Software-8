@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "author": "DS8 UTP - Smart EV Charging",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-pi-pico-w", "id": "pico", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -160, "left": 120, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -70, "left": -180, "attrs": { "temperature": "25", "humidity": "50" } },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": 60, "left": -210, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 190, "left": -250, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 320, "left": -180, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": -30, "left": 130, "attrs": { "color": "red", "label": "E-STOP" } },
+    { "type": "wokwi-pushbutton", "id": "btn2", "top": 410, "left": 140, "attrs": { "color": "green", "label": "START/STOP" } },
+    { "type": "wokwi-pushbutton", "id": "btn3", "top": 410, "left": 240, "attrs": { "color": "blue", "label": "RESET" } },
+    { "type": "wokwi-buzzer", "id": "buz1", "top": 20, "left": 230, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 90, "left": 130, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 100, "left": 260, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": 270, "left": 130, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 270, "left": 190, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 270, "left": 250, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led1", "top": 330, "left": 140, "attrs": { "color": "green", "label": "CARGA" } },
+    { "type": "wokwi-led", "id": "led2", "top": 330, "left": 200, "attrs": { "color": "yellow", "label": "LISTO/LIMIT" } },
+    { "type": "wokwi-led", "id": "led3", "top": 330, "left": 260, "attrs": { "color": "red", "label": "FALLA" } }
+  ],
+  "connections": [
+    [ "lcd1:GND", "pico:GND.8", "black", [] ],
+    [ "lcd1:VCC", "pico:VBUS", "red", [] ],
+    [ "lcd1:SDA", "pico:GP4", "green", [] ],
+    [ "lcd1:SCL", "pico:GP5", "purple", [] ],
+
+    [ "dht1:VCC", "pico:3V3", "red", [] ],
+    [ "dht1:SDA", "pico:GP15", "green", [] ],
+    [ "dht1:GND", "pico:GND.1", "black", [] ],
+
+    [ "pir1:VCC", "pico:VBUS", "red", [] ],
+    [ "pir1:OUT", "pico:GP14", "orange", [] ],
+    [ "pir1:GND", "pico:GND.1", "black", [] ],
+
+    [ "ldr1:VCC", "pico:3V3", "red", [] ],
+    [ "ldr1:AO", "pico:GP27", "yellow", [] ],
+    [ "ldr1:GND", "pico:GND.1", "black", [] ],
+
+    [ "pot1:VCC", "pico:3V3", "red", [] ],
+    [ "pot1:SIG", "pico:GP26", "yellow", [] ],
+    [ "pot1:GND", "pico:GND.1", "black", [] ],
+
+    [ "btn1:1.l", "pico:GP13", "orange", [] ],
+    [ "btn1:2.l", "pico:GND.8", "black", [] ],
+
+    [ "btn2:1.l", "pico:GP12", "green", [] ],
+    [ "btn2:2.l", "pico:GND.8", "black", [] ],
+
+    [ "btn3:1.l", "pico:GP11", "blue", [] ],
+    [ "btn3:2.l", "pico:GND.8", "black", [] ],
+
+    [ "relay1:VCC", "pico:VBUS", "red", [] ],
+    [ "relay1:GND", "pico:GND.8", "black", [] ],
+    [ "relay1:IN", "pico:GP16", "blue", [] ],
+
+    [ "buz1:1", "pico:GND.8", "black", [] ],
+    [ "buz1:2", "pico:GP17", "purple", [] ],
+
+    [ "servo1:GND", "pico:GND.8", "black", [] ],
+    [ "servo1:V+", "pico:VBUS", "red", [] ],
+    [ "servo1:PWM", "pico:GP18", "orange", [] ],
+
+    [ "pico:GP19", "r1:1", "green", [] ],
+    [ "r1:2", "led1:A", "green", [] ],
+    [ "led1:C", "pico:GND.8", "black", [] ],
+
+    [ "pico:GP20", "r2:1", "yellow", [] ],
+    [ "r2:2", "led2:A", "yellow", [] ],
+    [ "led2:C", "pico:GND.8", "black", [] ],
+
+    [ "pico:GP21", "r3:1", "red", [] ],
+    [ "r3:2", "led3:A", "red", [] ],
+    [ "led3:C", "pico:GND.8", "black", [] ]
+  ],
+  "dependencies": {}
+}
